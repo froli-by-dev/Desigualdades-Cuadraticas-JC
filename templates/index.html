@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desigualdades Cuadráticas | Proyecto educativo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#inicio">FESA <span>/</span>CEAS</a><nav>
+  <a href="#inicio">Inicio</a><a href="#proyecto">Proyecto</a><a href="#biblioteca">Biblioteca</a><a href="#integrantes">Integrantes</a>
+</nav></header>
+<main>
+<section class="hero" id="inicio"><div class="hero-label"><span></span> PROYECTO ACADÉMICO · MATEMÁTICAS</div>
+  <h1>Desigualdades<br><em>cuadráticas</em> aplicadas<br>a la ingeniería.</h1>
+  <p>Una introducción a cómo las expresiones cuadráticas ayudan a representar condiciones y resolver situaciones en distintos campos de la ingeniería.</p>
+  <a class="light-link" href="#proyecto">Conocer el proyecto <b>↘</b></a><div class="hero-index">01 <span>—</span> INVESTIGACIÓN</div>
+</section>
+<section class="content-section" id="proyecto"><div class="section-tag">01 / INFORMACIÓN GENERAL</div><div class="two-col">
+  <h2>Matemáticas para<br>comprender situaciones.</h2><div><p>Una desigualdad cuadrática compara una expresión de segundo grado con cero u otro valor. Su solución permite identificar los valores que cumplen una condición determinada.</p><p>En ingeniería, estas herramientas ayudan a estudiar límites, restricciones y modelos matemáticos de forma organizada.</p></div>
+</div></section>
+<section class="content-section library" id="biblioteca"><div class="section-tag">03 / MATERIAL COMPARTIDO</div><h2>Biblioteca de recursos.</h2><p class="section-intro">Un espacio para compartir documentos, imágenes y archivos relacionados con el proyecto.</p>
+<div class="library-layout"><form class="upload-panel" action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+  <div class="panel-kicker">COMPARTIR ARCHIVO</div><h3>Agregar un recurso</h3><label for="title">Nombre del recurso</label><input id="title" name="title" type="text" maxlength="100" placeholder="Ej. Apuntes de clase" required>
+  <label for="file">Seleccionar archivo</label><input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.tex" required>
+  <button type="submit">Publicar recurso <span>↗</span></button><small>PDF, PNG, JPG, WEBP y TEX · Máximo 20 MB.</small>
+</form><div class="resource-panel"><div class="resource-heading"><h3>Archivos disponibles</h3><span>{{ resources|length }} RECURSOS</span></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="notice {{ category }}">{{ message }}</p>{% endfor %}{% endwith %}
+  {% if resources %}{% for resource in resources %}<article class="resource-item"><div class="file-icon">{{ resource.category[:3]|upper }}</div><div class="file-info"><strong>{{ resource.title }}</strong><small>{{ resource.category }} · {{ resource.filename }}</small></div>
+    <a class="download" href="{{ url_for('download', filename=resource.filename) }}">Descargar ↗</a><form class="delete-form" action="{{ url_for('delete', resource_id=resource.id) }}" method="POST" onsubmit="return confirm('¿Eliminar esta publicación?');"><button type="submit" aria-label="Eliminar recurso">×</button></form>
+  </article>{% endfor %}{% else %}<div class="empty-state">Todavía no hay archivos publicados.</div>{% endif %}
+</div></div></section>
+<section class="content-section members" id="integrantes"><div class="section-tag">04 / EQUIPO DE TRABAJO</div><h2>Integrantes del proyecto.</h2><div class="member-list">
+  <div><span>01</span><strong>Juan Pablo Navas Lara</strong><a href="mailto:juan.navas@ceas.edu.sv">juan.navas@ceas.edu.sv</a></div>
+  <div><span>02</span><strong>Clider Alejandro Dias Iglesias</strong><a href="mailto:clider.dias@ceas.edu.sv">clider.dias@ceas.edu.sv</a></div>
+</div></section>
+</main>
+<footer><a class="brand" href="#inicio">D C <span>/</span> I</a><p>Proyecto educativo · Desigualdades cuadráticas aplicadas a la ingeniería</p><a href="#inicio">Volver arriba ↑</a></footer>
+</body></html>
